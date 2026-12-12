@@ -1,0 +1,5 @@
+1/ Another token up 7,500% today. Momentum cuts through the noise: a screener for long-tail Solana tokens with a transparent 0–100 momentum score — plus a decision log that says WHY each token scored what it did. My Trading entry for @coingecko_api x @superteam.
+2/ Top of the screen right now: Warren scores 83 — up 7,535% in 24h on $4.46M volume. But the decision log says it plainly: HIGH VOLATILITY, pool only 5 hours old. The highest score on the page is also the biggest warning.
+3/ How the score works — nothing hidden: 50 pts for 24h price change, 30 pts for volume rank, 20 pts for buy/sell flow. CLAUDIA scores 77 (+99.0%, $9.92M volume). 7 of 20 pools are on volume breakout — over 2× the $1.69M median.
+4/ Risk is shown next to every score, not buried: HIGH VOLATILITY (|24h| ≥ 50%), LOW LIQUIDITY (reserve under $50K), VERY NEW (pool under 7 days). 7 of 20 pools carry a flag. No buy/sell calls anywhere — data only. Not financial advice.
+5/ Live demo: https://azkaanugrah30-debug.github.io/long-tail-trading/ | Repo: https://github.com/azkaanugrah30-debug/long-tail-trading | Demo video: https://youtu.be/oSvh2izwZhQ | Built with @coingecko_api data on Solana.
