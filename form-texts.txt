@@ -1,0 +1,33 @@
+Momentum — submit-form texts
+Track: Long Tail: Trading & Financial Markets with Coingecko Data
+(Link fields have the https:// prefix built in — paste WITHOUT https://)
+
+Link to Your Submission:
+azkaanugrah30-debug.github.io/long-tail-trading/
+
+Tweet Link:
+x.com/insiderchainn/status/[LINK THREAD SETELAH DIPOSTING]
+
+Public GitHub repository:
+github.com/azkaanugrah30-debug/long-tail-trading
+
+Demo video, up to 3 minutes (YouTube, Loom or X):
+youtu.be/[LINK VIDEO YOUTUBE SETELAH DI-UPLOAD]
+
+Project name and one-line pitch:
+Momentum — a momentum screener for long-tail Solana tokens with a transparent 0–100 score, volume breakouts, and a decision log that explains every score — with the risk shown next to it.
+
+What role does Coingecko API play in your project?
+CoinGecko API is the core of the product: every number on the page comes from it. The snapshot script fetches the trending Solana pools, the global top gainers and losers, and the SOL/BTC prices from the CoinGecko Pro API, and every score, breakout and risk flag is computed from that data — price changes, 24-hour volumes, buy/sell transactions, pool reserves and pool ages. The live refresh uses the public CoinGecko API the same way. Without CoinGecko data there would be no screen, no scores, no breakouts and no flags — the data IS the product.
+
+How does your project use Solana?
+Everything screened is a Solana onchain pool: the app reads live onchain pool data from Solana mainnet through CoinGecko's onchain endpoints — pool prices, volumes, transactions, reserves and creation times — and every token links to Solscan so anyone can verify it onchain. The screen only ever covers Solana tokens; the gainers/losers panel is labelled as the global CoinGecko list so the Solana-only screen is never confused with it.
+
+Team members' X handles:
+@insiderchainn
+
+Any feedback on building with Coingecko API? (optional)
+The public API rate limits made live refreshes from a browser flaky (401/429 without a key), which is why the app renders a committed snapshot first and refreshes live in the background. The onchain trending-pools endpoint was essential — it carries price changes, volumes, transactions and pool age in one call — and the top-gainers-losers endpoint needs a Pro key, so that panel updates with the snapshot every 10 minutes instead of live.
+
+Anything Else? (optional)
+(leave empty)
