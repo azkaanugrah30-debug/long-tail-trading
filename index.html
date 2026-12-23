@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Momentum — Solana Momentum Screener</title>
+<meta name="description" content="A momentum screener for long-tail Solana tokens: every token gets a transparent 0–100 momentum score computed from live CoinGecko price, volume and order-flow data — with breakouts and risk flags shown next to the score. Data, not a recommendation.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">📈</span>
+      <div>
+        <h1>Momentum</h1>
+        <p class="tagline">Which long-tail Solana tokens are moving — and how risky is the move?</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="price-chips">
+        <span class="chip" id="solChip">SOL —</span>
+        <span class="chip" id="btcChip">BTC —</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap attrib-bar">Scores computed from <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> data · All tokens are Solana onchain pools · Built for the <a href="https://superteam.fun/earn/hackathon/long-tail" target="_blank" rel="noopener">Long Tail Hackathon</a> (CoinGecko API × Superteam)</div>
+</header>
+
+<main class="wrap">
+  <div id="statusBar" class="status" role="status">Loading the momentum screen…</div>
+
+  <section class="card hero" id="heroCard">
+    <h2>What is moving, scored in the open</h2>
+    <p class="user-line">Every trending Solana pool gets a <strong>momentum score from 0 to 100</strong>, computed from live numbers — 24-hour price change, 24-hour volume, and buy/sell flow. The formula is printed below, so anyone can check the score. <strong>This is data, not a recommendation.</strong></p>
+    <div class="headline-facts" id="headlineFacts"></div>
+    <p class="nfa"><strong>Not financial advice.</strong> A high score means a token moved a lot, recently, with volume — it says nothing about tomorrow. Long-tail tokens can lose most of their value in hours. Never trade money you cannot afford to lose.</p>
+  </section>
+
+  <section class="card formula" id="formulaCard">
+    <h2>How the score is computed <span class="sub">the exact formula — nothing hidden</span></h2>
+    <p class="section-note">Score = price points + volume points + flow points. Each part is computed from the live numbers in the table below.</p>
+    <div class="formula-grid">
+      <div class="formula-part">
+        <div class="formula-head"><span class="formula-points">0–50 pts</span><strong>Price momentum</strong></div>
+        <p>50 × (clamp(24h change, −30%, +150%) + 30) ÷ 180. A token flat over 24h scores ~8; +150% or more scores the full 50.</p>
+      </div>
+      <div class="formula-part">
+        <div class="formula-head"><span class="formula-points">0–30 pts</span><strong>Volume strength</strong></div>
+        <p>30 × the token's volume-rank percentile among the screened pools. The biggest 24h volume in the set scores 30, the smallest scores 0.</p>
+      </div>
+      <div class="formula-part">
+        <div class="formula-head"><span class="formula-points">0–20 pts</span><strong>Buy/sell flow</strong></div>
+        <p>20 × buys ÷ (buys + sells) over 24h. All buys scores 20, all sells scores 0, an even split scores 10. No trades: 10 (neutral).</p>
+      </div>
+    </div>
+    <p class="formula-rules"><strong>Grades:</strong> 70+ STRONG · 45–69 WATCH · below 45 WEAK — descriptive labels, not buy/sell calls. <strong>Volume breakout:</strong> 24h volume above 2× the median 24h volume of the screened set (median shown under the table). <strong>Risk flags:</strong> HIGH VOLATILITY (|24h change| ≥ 50%) · LOW LIQUIDITY (pool reserve under $50,000) · VERY NEW (pool younger than 7 days).</p>
+  </section>
+
+  <section class="card chart" id="chartCard">
+    <h2>Momentum at a glance <span class="sub">Top 10 pools by momentum score</span></h2>
+    <p class="section-note">The ten highest-scoring pools on the screen, as bars: the longer the bar, the higher the score. The colour is the grade — cyan-green STRONG, amber WATCH, slate WEAK. Drawn from the same scored rows as the table below, so it updates with every snapshot and live refresh.</p>
+    <div id="topChart" class="top-chart" role="img" aria-label="Bar chart of the top 10 pools by momentum score"></div>
+  </section>
+
+  <section class="card" id="screenCard">
+    <h2>Momentum screen <span class="sub" id="screenCount"></span></h2>
+    <p class="section-note">Trending Solana pools, ranked by momentum score. Tap a token to check it on Solscan. Scores are recomputed from the numbers in each row — check one yourself with the formula above.</p>
+    <div class="table-wrap">
+      <table class="screen">
+        <thead>
+          <tr><th>#</th><th>Token</th><th>Price</th><th>24h</th><th>Vol 24h</th><th>Score</th><th>Grade</th><th>Breakout</th><th>Risk flags</th></tr>
+        </thead>
+        <tbody id="screenBody"></tbody>
+      </table>
+    </div>
+    <p class="attrib" id="medianLine">Median 24h volume of the screened set: — · Breakout line (2× median): —</p>
+    <p class="attrib">Prices, changes and volumes: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · Pools are Solana onchain data</p>
+  </section>
+
+  <section class="card decisions" id="decisionCard">
+    <h2>Decision log <span class="sub">why each token scored what it did</span></h2>
+    <p class="section-note">One line per token, written from its own numbers: what drove the score up, and what the risk flags say about it. This log is the audit trail for the scores above — if a score looks wrong, the reason is here. A high score with risk flags is a warning, not a signal.</p>
+    <ol id="decisionList" class="decision-list"></ol>
+    <p class="attrib">Each line is computed from the same live numbers as the table — price, volume and flow from the <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a></p>
+  </section>
+
+  <section class="card movers" id="moversCard">
+    <h2>Biggest movers, 24 hours <span class="sub">CoinGecko top gainers &amp; losers — all chains</span></h2>
+    <p class="section-note">The endpoint's global top movers, not only Solana. The Solana-only extremes are the top and bottom rows of the screen above.</p>
+    <div class="movers-grid">
+      <div>
+        <h3 class="movers-title up">▲ Top gainers</h3>
+        <ol id="gainersList" class="movers-list"></ol>
+      </div>
+      <div>
+        <h3 class="movers-title down">▼ Top losers</h3>
+        <ol id="losersList" class="movers-list"></ol>
+      </div>
+    </div>
+    <p class="attrib">Source: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> top gainers/losers (24h) · Updated with the snapshot below</p>
+  </section>
+
+  <section class="card risk" id="riskCard">
+    <h2>How to read the risk <span class="sub">the numbers are right — and the risk is handled</span></h2>
+    <ul class="risk-list">
+      <li><strong>HIGH VOLATILITY</strong> — the token moved 50% or more in a day. A 100% rise and a 90% fall both get this flag: momentum cuts both ways.</li>
+      <li><strong>LOW LIQUIDITY</strong> — less than $50,000 sits in the pool. Small pools move fast on small orders, and large orders may not fill at the shown price.</li>
+      <li><strong>VERY NEW</strong> — the pool is under 7 days old. There is almost no history to judge it by, and new pools carry the highest failure rate.</li>
+      <li><strong>Breakout ≠ safe.</strong> A volume breakout means many people are trading it right now — it does not mean the price will keep going up.</li>
+    </ul>
+    <p class="nfa"><strong>Not financial advice.</strong> Past price and volume do not predict future results. This page shows data and computed scores only — it never tells you to buy or sell anything, it never connects to a wallet, and no real money is involved.</p>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <p><strong>Momentum</strong> — a momentum screener for long-tail Solana tokens. Scores computed from <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> data. Built for the <a href="https://superteam.fun/earn/hackathon/long-tail" target="_blank" rel="noopener">Long Tail Hackathon</a> (CoinGecko API × Superteam), Trading track.</p>
+  <p>Rule-based scoring, not AI: every score is computed from the published formula above. All tokens are Solana onchain pools, linked to Solscan for verification. Not financial advice — do your own research.</p>
+  <p class="footer-meta"><span id="lastUpdated">Last updated: —</span> · <span id="cacheState">—</span></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
